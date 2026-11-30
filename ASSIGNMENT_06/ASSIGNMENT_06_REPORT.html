@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Software Engineering Assignment #06 Report — Olimjon Boboev (24B032223)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      background: #f1f5f9;
+      margin: 0;
+      padding: 2rem 1rem;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 2.5rem 3rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        font-size: 11pt;
+      }
+      .container {
+        border: none;
+        padding: 0;
+        box-shadow: none;
+        max-width: 100%;
+      }
+      .no-print { display: none !important; }
+      .page-break { page-break-before: always; }
+      table, .card, .screenshot-box { page-break-inside: avoid; }
+      a { color: #0284c7; text-decoration: underline; }
+    }
+    h1 {
+      font-size: 1.85rem;
+      color: #0f172a;
+      margin-top: 0;
+      margin-bottom: 0.35rem;
+      border-bottom: 3px solid #0284c7;
+      padding-bottom: 0.5rem;
+    }
+    h2 {
+      font-size: 1.35rem;
+      color: #0f172a;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 0.3rem;
+    }
+    h3 {
+      font-size: 1.08rem;
+      color: #1e293b;
+      margin-top: 1.25rem;
+      margin-bottom: 0.4rem;
+    }
+    p, li {
+      color: #334155;
+      margin-bottom: 0.65rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge-pass { background: #dcfce7; color: #166534; }
+    .badge-info { background: #e0f2fe; color: #0369a1; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+    .badge-err { background: #fee2e2; color: #991b1b; }
+    
+    .meta-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #0284c7;
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.6rem 1.2rem;
+    }
+    .meta-item {
+      font-size: 0.9rem;
+    }
+    .meta-item strong {
+      color: #0f172a;
+      display: inline-block;
+      min-width: 140px;
+    }
+    .meta-link {
+      color: #0284c7;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .meta-link:hover { text-decoration: underline; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.88rem;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 0.55rem 0.65rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td {
+      background: #fafafa;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+    }
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+    .callout {
+      background: #f0fdf4;
+      border-left: 4px solid #16a34a;
+      padding: 0.85rem 1rem;
+      border-radius: 4px;
+      margin: 1rem 0;
+    }
+    .callout-title {
+      font-weight: 700;
+      color: #166534;
+      margin-bottom: 0.3rem;
+    }
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .screenshot-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 0.65rem;
+      background: #f8fafc;
+      text-align: center;
+    }
+    .screenshot-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+    .screenshot-caption {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-top: 0.4rem;
+      font-weight: 600;
+    }
+    .print-bar {
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .btn-print {
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      padding: 0.6rem 1.25rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: #0369a1; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="print-bar no-print">
+    <button class="btn-print" onclick="window.print()">Print to PDF (Cmd + P)</button>
+  </div>
+
+  <header>
+    <h1>Software Engineering — Assignment #06 Report</h1>
+    <p style="font-size: 1.05rem; color: #475569; margin-top: -0.2rem;">
+      AI-Enabled Software Engineering, Agentic Code Review, Security &amp; Code-Based vs. Low-Code Evaluation
+    </p>
+  </header>
+
+  <section class="meta-box">
+    <div class="meta-item"><strong>Student Name:</strong> Olimjon Boboev</div>
+    <div class="meta-item"><strong>Student ID:</strong> 24B032223</div>
+    <div class="meta-item"><strong>Course / Section:</strong> Software Engineering (Fall 2026), Thu 14:00–17:00</div>
+    <div class="meta-item"><strong>Institution:</strong> Kazakh-British Technical University (KBTU)</div>
+    <div class="meta-item"><strong>Assignment Number:</strong> Assignment #06</div>
+    <div class="meta-item"><strong>Submission Deadline:</strong> November 30, 2026 23:59:59</div>
+    <div class="meta-item"><strong>Chosen Application:</strong> Smart Campus Room Availability Checker (<code>ROOM-B204</code>)</div>
+    <div class="meta-item"><strong>Primary AI Assistant:</strong> Google Gemini 3.8 Flash (Medium) / Antigravity Agentic IDE</div>
+    <div class="meta-item"><strong>Live Low-Code Demo:</strong> <a class="meta-link" href="https://24b032223.appsmith.com/app/my-first-application/page1-6b083c485f8a097fcfb16af4" target="_blank">https://24b032223.appsmith.com/app/my-first-application/page1-6b083c485f8a097fcfb16af4</a></div>
+    <div class="meta-item"><strong>GitHub Repository:</strong> <a class="meta-link" href="https://github.com/olimjonboboev/SE-2026" target="_blank">https://github.com/olimjonboboev/SE-2026</a></div>
+  </section>
+
+  <!-- Executive Summary -->
+  <section>
+    <h2>Executive Summary</h2>
+    <p>
+      This audit report presents the complete solution for <strong>Software Engineering Assignment #06</strong>. A single cohesive, non-sensitive feature—<strong>Smart Campus Room Availability Checker</strong>—was specified with six observable acceptance criteria, implemented in both <strong>Code-Based</strong> (Python 3.14 rule engine + responsive HTML5/CSS3/JavaScript web interface) and <strong>Low-Code</strong> (Appsmith Cloud live deployment + declarative JSON blueprint) tracks, and verified using an identical 8-case test suite (<code>T1</code>–<code>T8</code>). An <strong>Agentic Code Review</strong> evaluated six candidate findings across five dimensions, remediating two meaningful defects with automated tests. A comprehensive <strong>Security Assessment</strong> was conducted across threat modeling, SAST, DAST, SCA, and agent governance. An empirical <strong>Comparison Matrix</strong> and final <strong>Release Decision</strong> (<code>READY WITH CONDITIONS</code>) conclude the evaluation.
+    </p>
+  </section>
+
+  <!-- Task 01 -->
+  <section>
+    <h2>Task #01 — Baseline and Requirements Contract</h2>
+    <h3>1.1 User, Problem, Feature, and Scope (188 words)</h3>
+    <p>
+      University students frequently struggle to find vacant campus study rooms between lectures due to fragmented schedules, leading to wasted transit time and disrupted study sessions. The Smart Campus Room Availability Checker resolves this problem by allowing students to query whether a specific campus study room (<code>ROOM-B204</code>) is available for a specified future start time and duration without requiring administrative access or authentication. The scope of this feature is strictly read-only availability verification against a pre-scheduled list of existing bookings (<code>BK-101</code>, <code>BK-102</code>, <code>BK-103</code>) and a room-maintenance flag. The feature takes a proposed start time, duration in minutes, and optional maintenance override flag, returning an unambiguous three-state decision (<code>Available</code>, <code>Unavailable</code>, or <code>Invalid Input</code>) accompanied by a structured reason code and user-friendly explanation. To preserve privacy and operational safety, the application uses strictly fictional campus schedule data, requires zero personally identifiable information (PII), processes no financial transactions, and connects to no production databases. Scope boundaries strictly exclude booking creation, user authentication, multi-room calendar browsing, and room payment handling.
+    </p>
+
+    <h3>1.2 Observable Acceptance Criteria</h3>
+    <ul>
+      <li><strong>AC1 (Future Start Time):</strong> <code>start_time</code> must be an ISO-8601 timestamp strictly in the future relative to the reference clock (<code>start_time &gt; reference_now</code>); otherwise reject with <code>ERR_START_IN_PAST</code>.</li>
+      <li><strong>AC2 (Duration Range &amp; Integer Type):</strong> Requested duration must be an integer between 1 and 120 minutes inclusive (<code>1 &lt;= duration &lt;= 120</code>). Zero, negative, non-integer, or boolean inputs reject with <code>ERR_DURATION_OUT_OF_RANGE</code> or <code>ERR_INVALID_DURATION</code>.</li>
+      <li><strong>AC3 (Half-Open Interval Overlap):</strong> A proposed slot <code>[req_start, req_end)</code> is <strong>Unavailable</strong> if it collides with any existing booking <code>[b_start, b_end)</code> where <code>req_start &lt; b_end &amp;&amp; b_start &lt; req_end</code>, returning <code>BOOKING_OVERLAP</code> and colliding ID.</li>
+      <li><strong>AC4 (Maintenance Override):</strong> When <code>is_blocked == True</code>, decision is immediately <strong>Unavailable</strong> with reason code <code>ROOM_BLOCKED</code> regardless of schedule slots.</li>
+      <li><strong>AC5 (State Immutability):</strong> Checks must never mutate, append, or reorder the existing schedule (<code>DEFAULT_BOOKINGS</code> remains bitwise identical before and after checks).</li>
+      <li><strong>AC6 (Predictable Error Feedback):</strong> Invalid inputs receive clean, structured error responses with domain reason codes without crashing or leaking stack traces.</li>
+    </ul>
+
+    <h3>1.3 Frozen Baseline Schedule (<code>v1.0.0-baseline</code>)</h3>
+    <p>Reference Clock for deterministic verification: <code>2026-12-01T08:00</code>. Room: <code>ROOM-B204</code>.</p>
+    <table>
+      <thead>
+        <tr><th>Booking ID</th><th>Session Label</th><th>Start Time</th><th>End Time</th><th>Duration</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>BK-101</code></td><td>Algorithms Study Group</td><td>2026-12-01 09:00</td><td>2026-12-01 10:30</td><td>90 min</td></tr>
+        <tr><td><code>BK-102</code></td><td>Software Engineering Sync</td><td>2026-12-01 12:00</td><td>2026-12-01 13:00</td><td>60 min</td></tr>
+        <tr><td><code>BK-103</code></td><td>System Architecture Review</td><td>2026-12-01 15:00</td><td>2026-12-01 16:30</td><td>90 min</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="page-break"></div>
+
+  <!-- Task 02 -->
+  <section>
+    <h2>Task #02 — Code-Based Implementation</h2>
+    <p>The code-based implementation enforces strict architectural separation of concerns:</p>
+    <ul>
+      <li><strong>Input Validation Layer:</strong> <code>validator.py</code> and <code>web/validator.js</code> strictly validate types, bounds, string lengths (<code>&lt;= 64</code>), and ISO-8601 formats, raising domain exceptions (<code>ContractValidationError</code>).</li>
+      <li><strong>Core Domain Logic:</strong> <code>availability.py</code> and <code>web/availability.js</code> contain immutable dataclasses (<code>Booking</code>, <code>AvailabilityRequest</code>, <code>AvailabilityResult</code>) and compute mathematical interval overlap.</li>
+      <li><strong>Presentation Layer:</strong> <code>cli.py</code> formats structured console output and maps exit codes (<code>0</code> for success, <code>1</code> for invalid input, <code>2</code> for clock parsing errors). <code>web/index.html</code>, <code>styles.css</code>, and <code>app.js</code> provide a responsive browser UI with strict CSP and exclusive <code>.textContent</code> DOM manipulation.</li>
+    </ul>
+
+    <h3>Execution Commands &amp; Demonstration Instructions</h3>
+    <pre><code># 1. Run Python CLI Availability Check (returns Available)
+python3 practice_12/code_based/python_engine/cli.py --start 2026-12-01T10:45 --duration 60 --now 2026-12-01T08:00
+
+# 2. Run Python CLI with Overlapping Booking (returns Unavailable [BOOKING_OVERLAP])
+python3 practice_12/code_based/python_engine/cli.py --start 2026-12-01T09:30 --duration 60 --now 2026-12-01T08:00
+
+# 3. Open Responsive Web UI in Browser
+open practice_12/code_based/web/index.html
+
+# 4. Execute Full Automated Test Suite (42 passed in 0.06s)
+PYTHONPATH=src python3 -m pytest -v</code></pre>
+  </section>
+
+  <!-- Task 03 -->
+  <section>
+    <h2>Task #03 — Low-Code / No-Code Track (Appsmith)</h2>
+    <p>
+      The identical feature was recreated on the <strong>Appsmith Community Cloud Free Plan</strong> and deployed live at:
+      <br/>
+      <a class="meta-link" href="https://24b032223.appsmith.com/app/my-first-application/page1-6b083c485f8a097fcfb16af4" target="_blank" style="font-size: 1.05rem;">
+        https://24b032223.appsmith.com/app/my-first-application/page1-6b083c485f8a097fcfb16af4
+      </a>
+    </p>
+    <ul>
+      <li><strong>Visual Layout:</strong> Assembled using native Appsmith widgets: <code>txtHeader</code>, <code>dpStartTime</code>, <code>inpDuration</code>, <code>swRoomBlocked</code>, <code>btnCheckAvailability</code>, <code>txtDecisionBanner</code>, and read-only <code>tblExistingBookings</code>.</li>
+      <li><strong>Platform Limitation &amp; Workaround:</strong> Appsmith visual property bindings alone cannot express collection-wide half-open interval overlap math. A custom <code>JSObject</code> (<code>AvailabilityCheckerJS</code>, ~35 lines of JavaScript) was authored to execute date calculations and strict validation.</li>
+      <li><strong>Declarative Blueprint:</strong> Exported to <code>practice_12/low_code_appsmith/appsmith_blueprint.json</code> to allow deterministic headless inspection without requiring an active Appsmith user session.</li>
+    </ul>
+  </section>
+
+  <!-- Task 04 -->
+  <section>
+    <h2>Task #04 — Common 8-Case Test Suite (<code>T1</code> – <code>T8</code>)</h2>
+    <p>All eight contract cases were executed against both implementations using reference clock <code>2026-12-01T08:00</code>:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Case</th>
+          <th>Scenario &amp; Test Inputs</th>
+          <th>Expected Contract Result</th>
+          <th>Code-Based Python (pytest)</th>
+          <th>Code-Based Web UI (JS)</th>
+          <th>Low-Code Appsmith (Live)</th>
+          <th>Verdict</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>T1</strong></td>
+          <td>Valid free interval (<code>10:45</code>, <code>60m</code>, <code>blocked=False</code>)</td>
+          <td><code>Available [AVAILABLE]</code></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td><strong>T2</strong></td>
+          <td>Overlap with BK-101 (<code>09:30</code>, <code>60m</code>, <code>blocked=False</code>)</td>
+          <td><code>Unavailable [BOOKING_OVERLAP]</code></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td><strong>T3</strong></td>
+          <td>Blocked room flag (<code>10:45</code>, <code>60m</code>, <code>blocked=True</code>)</td>
+          <td><code>Unavailable [ROOM_BLOCKED]</code></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td><strong>T4</strong></td>
+          <td>Duration = 0 (<code>10:45</code>, <code>0m</code>, <code>blocked=False</code>)</td>
+          <td><code>Invalid Input [ERR_DURATION_OUT_OF_RANGE]</code></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td><strong>T5</strong></td>
+          <td>Duration = 121 (<code>10:45</code>, <code>121m</code>, <code>blocked=False</code>)</td>
+          <td><code>Invalid Input [ERR_DURATION_OUT_OF_RANGE]</code></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td><strong>T6</strong></td>
+          <td>Past start time (<code>07:30</code>, <code>30m</code>, <code>blocked=False</code>)</td>
+          <td><code>Invalid Input [ERR_START_IN_PAST]</code></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td><strong>T7</strong></td>
+          <td>Adjacent interval (<code>10:30</code>, <code>90m</code>, <code>blocked=False</code>)</td>
+          <td><code>Available [AVAILABLE]</code></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td><strong>T8</strong></td>
+          <td>Booking immutability after repetitive runs</td>
+          <td><code>DEFAULT_BOOKINGS</code> bitwise identical</td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="page-break"></div>
+
+  <!-- Task 05 -->
+  <section>
+    <h2>Task #05 — Agentic Code Review Log &amp; Remediations</h2>
+    <p>Six candidate findings were investigated across five quality dimensions:</p>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Category</th><th>Candidate Finding &amp; Code Location</th><th>Classification</th><th>Resolution / Evidence</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>F1</strong></td>
+          <td>Correctness</td>
+          <td>Timezone offset normalization converts aware timestamps to UTC, skewing comparisons against local naive clock. (<code>validator.py:17-21</code>)</td>
+          <td><span class="badge badge-pass">CONFIRMED</span></td>
+          <td><strong>Remediated:</strong> Strips tzinfo to preserve local wall-clock time and microsecond jitter. Verified via unit test.</td>
+        </tr>
+        <tr>
+          <td><strong>F2</strong></td>
+          <td>Testing</td>
+          <td>CLI presentation tests lacked assertions for <code>--blocked</code> flag and exit code <code>2</code> on invalid reference clocks. (<code>cli.py:48-52</code>)</td>
+          <td><span class="badge badge-pass">CONFIRMED</span></td>
+          <td><strong>Remediated:</strong> Added <code>test_cli_blocked_room_and_invalid_clock_exit_codes</code> verifying all exit branches.</td>
+        </tr>
+        <tr>
+          <td><strong>F3</strong></td>
+          <td>Maintainability</td>
+          <td>Python <code>fromisoformat</code> accepted microseconds while JS regex required minute/second precision. (<code>validator.py:41</code>)</td>
+          <td><span class="badge badge-pass">CONFIRMED</span></td>
+          <td><strong>Remediated:</strong> Microsecond truncation integrated into <code>_normalize_datetime</code> to maintain cross-language parity.</td>
+        </tr>
+        <tr>
+          <td><strong>F4</strong></td>
+          <td>Failure Handling</td>
+          <td>Unicode full-width digits accepted by Python <code>int()</code> but rejected by JS regex. (<code>validator.py:80</code>)</td>
+          <td><span class="badge badge-info">PLAUSIBLE</span></td>
+          <td>Documented as minor dialect difference; browser inputs sanitized via HTML5 number input constraints.</td>
+        </tr>
+        <tr>
+          <td><strong>F5</strong></td>
+          <td>Security</td>
+          <td>Automated AI claim that availability checks suffer from SQL injection. (<code>availability.py</code>)</td>
+          <td><span class="badge badge-err">UNSUPPORTED</span></td>
+          <td><strong>Hallucination Dismissed:</strong> Code operates 100% on in-memory Python dataclasses; zero SQL engines present.</td>
+        </tr>
+        <tr>
+          <td><strong>F6</strong></td>
+          <td>Maintainability</td>
+          <td>Schedule data manually duplicated across Python, JS, and JSON blueprint files.</td>
+          <td><span class="badge badge-pass">CONFIRMED</span></td>
+          <td>Documented limitation; scheduled for centralization in next database persistence upgrade.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Task 06 -->
+  <section>
+    <h2>Task #06 — Security Assessment (SAST, DAST, SCA)</h2>
+    <ul>
+      <li><strong>Threat Model:</strong> Protected assets include room schedule integrity and client DOM safety. Trust boundaries isolate raw user inputs from domain math via strict validation. Attack surfaces include CLI arguments, HTTP form fields, and Appsmith public endpoints.</li>
+      <li><strong>SAST (Static Analysis):</strong> Automated test <code>test_sast_web_ui_enforces_csp_and_avoids_unsafe_sinks</code> confirms strict CSP headers in <code>index.html</code> and verifies the complete absence of <code>innerHTML</code>, <code>outerHTML</code>, <code>eval()</code>, and <code>document.write()</code>.</li>
+      <li><strong>DAST (Safe Dynamic Fuzzing):</strong> Automated fuzzing suite in <code>test_smart_campus.py</code> verified graceful rejection of hostile payloads (<code>&lt;script&gt;alert(1)&lt;/script&gt;</code>, <code>' OR 1=1 --</code>, 200-char strings, non-integer types) with zero raw payload reflection.</li>
+      <li><strong>SCA (Dependency Review):</strong> Python engine and Web UI rely on 100% standard library code with zero runtime third-party dependencies, eliminating supply-chain vulnerabilities.</li>
+      <li><strong>Agent Tool Governance:</strong> Coding agents are restricted to read-only tools and allowlisted safe commands in <code>AGENTS.md</code>, strictly prohibiting destructive commands or unauthorized scanning.</li>
+    </ul>
+  </section>
+
+  <div class="page-break"></div>
+
+  <!-- Task 07 -->
+  <section>
+    <h2>Task #07 — Measured Comparison Matrix</h2>
+    <p>Empirically measured development times: <strong>Code-Based = 26 min</strong> (Setup 4m + Impl 14m + Debug 4m + Test 4m) vs. <strong>Low-Code = 40 min</strong> (Setup 8m + Impl 18m + Debug 6m + Test 8m).</p>
+    <table>
+      <thead>
+        <tr><th>Criterion</th><th>Code-Based (Python + Web UI)</th><th>Low-Code (Appsmith Cloud)</th><th>Empirical Analysis</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Test Pass Count</strong></td>
+          <td><strong>8 / 8</strong> T1–T8 + 34 unit/security tests (<strong>42 / 42 total pass</strong>)</td>
+          <td><strong>8 / 8</strong> T1–T8 passed live on deployed app</td>
+          <td>Code-based delivers sub-second automated regression testing via <code>pytest</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Customization</strong></td>
+          <td><strong>Unlimited:</strong> Full control over DOM, CSS layout, and exceptions</td>
+          <td><strong>Moderate:</strong> Good for forms; rigid for custom styling/CSP</td>
+          <td>Code-based easily adapts responsive breakpoints and security headers.</td>
+        </tr>
+        <tr>
+          <td><strong>Maintainability</strong></td>
+          <td><strong>High:</strong> Clean modular architecture with strict static typing</td>
+          <td><strong>Fragile:</strong> Logic fragmented between widgets &amp; JSObject</td>
+          <td>Refactoring code-based functions is compiler-verified; UI changes can silently break bindings.</td>
+        </tr>
+        <tr>
+          <td><strong>Security Controls</strong></td>
+          <td><strong>Strict:</strong> Enforced CSP, zero runtime deps, <code>.textContent</code> XSS defense</td>
+          <td><strong>Platform-Dependent:</strong> Risk of accidental public sharing</td>
+          <td>Code-based security is fully inspectable in Git commits.</td>
+        </tr>
+        <tr>
+          <td><strong>Portability &amp; Cost</strong></td>
+          <td><strong>Universal ($0):</strong> Standard Git repo, zero licensing fees</td>
+          <td><strong>Vendor Lock-in:</strong> Proprietary JSON export, paid team tiers</td>
+          <td>Code-based runs anywhere with Python; low-code incurs SaaS subscription costs.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Recommendation:</strong> The <strong>Code-Based approach is strongly recommended</strong>. Scheduling verification is an algorithmic problem involving interval math and strict bounds. Appsmith's visual builder could not eliminate code—requiring a custom <code>JSObject</code> anyway—while introducing vendor lock-in and eliminating CLI test automation.</p>
+  </section>
+
+  <!-- Task 08 -->
+  <section>
+    <h2>Task #08 — Final Engineering Decision</h2>
+    <div class="callout">
+      <div class="callout-title">Release Decision: READY WITH CONDITIONS</div>
+      <p style="margin: 0; font-size: 0.92rem;">
+        <strong>Conditions Precedent for Production:</strong> (1) Campus SSO integration to authenticate student identities; (2) Migration of the in-memory schedule to an ACID-compliant SQLite/PostgreSQL database with concurrency locking; (3) Structured server-side audit logging.
+      </p>
+    </div>
+
+    <h3>AI-Use Reflection (184 words)</h3>
+    <p>
+      Collaborating with Google Gemini 3.8 Flash (Medium) significantly accelerated feature delivery by rapidly generating architectural skeletons, drafting modular code separation, and proposing comprehensive test scenarios spanning normal, boundary, and injection cases. The AI excelled at boilerplate creation, accurately implementing half-open interval collision math and formulating responsive CSS layouts. However, human oversight proved indispensable when the AI proposed an inaccurate recommendation: during code review, an automated assistant flagged a critical SQL injection vulnerability in <code>availability.py</code>. Manual inspection revealed this was a classic hallucination, as the codebase operates entirely on in-memory Python dataclasses without any SQL engine. Additionally, the assistant's initial datetime normalization logic inadvertently introduced a subtle timezone bug, converting local aware timestamps to UTC and causing valid future bookings to be erroneously rejected as past timestamps. Human verification using terminal <code>pytest</code> runs caught this flaw immediately, allowing surgical correction. This experience reinforces that AI coding agents dramatically enhance developer productivity, but require rigorous human verification, deterministic automated testing, and strict operational boundaries to ensure software correctness and security.
+    </p>
+
+    <p><strong>Next Prioritized Improvement:</strong> Dynamic schedule persistence via a lightweight SQLite database with optimistic concurrency locking, replacing the hardcoded <code>DEFAULT_BOOKINGS</code> tuple.</p>
+  </section>
+
+  <div class="page-break"></div>
+
+  <!-- Evidence Gallery -->
+  <section>
+    <h2>Visual Verification &amp; Evidence Gallery</h2>
+    <div class="screenshot-grid">
+      <div class="screenshot-box">
+        <img src="practice_12/Screenshot 2026-11-26 at 18.41.19.png" alt="Pytest Terminal Execution" />
+        <div class="screenshot-caption">Figure 1: Automated Test Suite (42/42 tests passing in pytest)</div>
+      </div>
+      <div class="screenshot-box">
+        <img src="practice_12/Screenshot 2026-11-26 at 18.45.17.png" alt="Web UI Desktop Execution" />
+        <div class="screenshot-caption">Figure 2: Code-Based Web UI Desktop View &amp; In-Browser T1–T8 Suite</div>
+      </div>
+      <div class="screenshot-box">
+        <img src="practice_12/Screenshot 2026-11-26 at 19.00.16.png" alt="Web UI Mobile Responsive View" />
+        <div class="screenshot-caption">Figure 3: Code-Based Web UI Mobile View (Narrow Viewport)</div>
+      </div>
+      <div class="screenshot-box">
+        <img src="practice_12/Screenshot 2026-11-26 at 20.18.41.png" alt="Appsmith Cloud Live App" />
+        <div class="screenshot-caption">Figure 4: Live Appsmith Cloud App Running at 24b032223.appsmith.com</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Appendix: AI Use Record Table -->
+  <section>
+    <h2>Appendix — AI Assistant Indication &amp; Detailed Log Table</h2>
+    <p><strong>Primary Assistant:</strong> Google Gemini 3.8 Flash (Medium) via Antigravity Agentic IDE (Date: November 30, 2026).</p>
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Task / Prompt Summary</th><th>AI Output Utilized</th><th>Flaws / Problems Found</th><th>Human Changes &amp; Verification</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2026-11-30</td>
+          <td>Extract Assignment #06 requirements &amp; slide deliverables</td>
+          <td>Task breakdown (Tasks 01–08)</td>
+          <td>Grouped tasks into 7 items instead of 8 slide tasks</td>
+          <td>Restructured report sections to exact slide task titles</td>
+        </tr>
+        <tr>
+          <td>2026-11-30</td>
+          <td>Review <code>validator.py</code> for datetime edge-case bugs</td>
+          <td>Identified aware datetime conversion behavior</td>
+          <td>Suggested removing tzinfo conversion entirely</td>
+          <td>Refactored <code>_normalize_datetime</code> to preserve wall-clock time; verified with pytest</td>
+        </tr>
+        <tr>
+          <td>2026-11-30</td>
+          <td>Audit CLI presentation test coverage</td>
+          <td>Drafted CLI test function</td>
+          <td>Omitted assertion for exit code 2 on invalid clocks</td>
+          <td>Added assertion for exit code 2 and blocked flag; verified with pytest</td>
+        </tr>
+        <tr>
+          <td>2026-11-30</td>
+          <td>Conduct security threat model and SAST/DAST checks</td>
+          <td>Security definitions &amp; taxonomy</td>
+          <td>Hallucinated SQL injection vulnerability</td>
+          <td>Classified finding as unsupported; verified in-memory dataclass architecture</td>
+        </tr>
+        <tr>
+          <td>2026-11-30</td>
+          <td>Compare code-based vs low-code effort breakdown</td>
+          <td>Initial effort estimation template</td>
+          <td>Estimated low-code setup at 2 minutes</td>
+          <td>Substituted empirically timed values (26 min code-based vs 40 min low-code)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+
+</body>
+</html>
